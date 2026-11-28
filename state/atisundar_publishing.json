@@ -432,5 +432,19 @@
     },
     "source_episode": "1222",
     "updated_at": "2026-11-27T18:48:18+00:00"
+  },
+  "fRNv10ld44M": {
+    "source_video_id": "fRNv10ld44M",
+    "platforms": {
+      "youtube": {
+        "status": "success",
+        "attempts": 0,
+        "updated_at": "2026-11-28T18:46:25+00:00",
+        "media_id": "jdm7AOA1F-0",
+        "error": ""
+      }
+    },
+    "source_episode": "1223",
+    "updated_at": "2026-11-28T18:46:25+00:00"
   }
 }

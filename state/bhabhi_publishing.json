@@ -404,5 +404,19 @@
     },
     "source_episode": "77",
     "updated_at": "2026-11-27T18:42:57+00:00"
+  },
+  "4trBV3ecOew": {
+    "source_video_id": "4trBV3ecOew",
+    "platforms": {
+      "youtube": {
+        "status": "success",
+        "attempts": 0,
+        "updated_at": "2026-11-28T18:44:58+00:00",
+        "media_id": "EhpHv2LoAu4",
+        "error": ""
+      }
+    },
+    "source_episode": "78",
+    "updated_at": "2026-11-28T18:44:58+00:00"
   }
 }

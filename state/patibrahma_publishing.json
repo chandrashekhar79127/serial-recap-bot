@@ -376,5 +376,19 @@
     },
     "source_episode": "479",
     "updated_at": "2026-11-27T18:45:09+00:00"
+  },
+  "3v-XBFxzhbQ": {
+    "source_video_id": "3v-XBFxzhbQ",
+    "platforms": {
+      "youtube": {
+        "status": "success",
+        "attempts": 0,
+        "updated_at": "2026-11-28T18:49:37+00:00",
+        "media_id": "l4yPGMkjVy8",
+        "error": ""
+      }
+    },
+    "source_episode": "480",
+    "updated_at": "2026-11-28T18:49:37+00:00"
   }
 }

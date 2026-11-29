@@ -418,5 +418,19 @@
     },
     "source_episode": "1802",
     "updated_at": "2026-11-28T18:45:55+00:00"
+  },
+  "G1As4MLQfb4": {
+    "source_video_id": "G1As4MLQfb4",
+    "platforms": {
+      "youtube": {
+        "status": "success",
+        "attempts": 0,
+        "updated_at": "2026-11-29T18:46:57+00:00",
+        "media_id": "CsYsn_4ns70",
+        "error": ""
+      }
+    },
+    "source_episode": "1803",
+    "updated_at": "2026-11-29T18:46:57+00:00"
   }
 }

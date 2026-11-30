@@ -432,5 +432,19 @@
     },
     "source_episode": "1803",
     "updated_at": "2026-11-29T18:46:57+00:00"
+  },
+  "hKsWJlKOuZY": {
+    "source_video_id": "hKsWJlKOuZY",
+    "platforms": {
+      "youtube": {
+        "status": "success",
+        "attempts": 0,
+        "updated_at": "2026-11-30T18:44:18+00:00",
+        "media_id": "dT43xl64l-E",
+        "error": ""
+      }
+    },
+    "source_episode": "1804",
+    "updated_at": "2026-11-30T18:44:18+00:00"
   }
 }

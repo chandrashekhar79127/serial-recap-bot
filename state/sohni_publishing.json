@@ -390,5 +390,19 @@
     },
     "source_episode": "48",
     "updated_at": "2026-11-28T18:45:26+00:00"
+  },
+  "HRY0KrgOWn4": {
+    "source_video_id": "HRY0KrgOWn4",
+    "platforms": {
+      "youtube": {
+        "status": "success",
+        "attempts": 0,
+        "updated_at": "2026-11-30T18:45:35+00:00",
+        "media_id": "SvNbKuo89F4",
+        "error": ""
+      }
+    },
+    "source_episode": "49",
+    "updated_at": "2026-11-30T18:45:35+00:00"
   }
 }

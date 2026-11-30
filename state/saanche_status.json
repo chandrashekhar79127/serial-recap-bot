@@ -1,12 +1,12 @@
 {
   "show": "saanche",
-  "status": "no_new_episode",
-  "date_ist": "2026-11-30",
-  "timestamp_ist": "2026-11-30 00:04:57 IST",
-  "source_video_id": "",
-  "source_episode": "",
-  "target_episode": "",
-  "youtube_video_id": "",
+  "status": "success",
+  "date_ist": "2026-12-01",
+  "timestamp_ist": "2026-12-01 00:16:40 IST",
+  "source_video_id": "l6osj5Q4afQ",
+  "source_episode": "25",
+  "target_episode": "27",
+  "youtube_video_id": "-1AttzJkCZo",
   "error": "",
-  "log_tail": "== Saanche Darbar Ki Jai Dhyanu Bhagat Ki Amar Kahani | slot=12:30 IST | test=False | upload=True | publish_now=False\n1/7 find episode\n   uploads via RSS: 15\n   total uploads scanned (RSS + OAuth/API): 15\n   no new unseen full episode for this show right now\n"
+  "log_tail": ""
 }

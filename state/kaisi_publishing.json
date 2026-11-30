@@ -390,5 +390,19 @@
     },
     "source_episode": "126",
     "updated_at": "2026-11-28T18:47:50+00:00"
+  },
+  "HomQKphMANQ": {
+    "source_video_id": "HomQKphMANQ",
+    "platforms": {
+      "youtube": {
+        "status": "success",
+        "attempts": 0,
+        "updated_at": "2026-11-30T18:43:07+00:00",
+        "media_id": "xaoapvogmLQ",
+        "error": ""
+      }
+    },
+    "source_episode": "127",
+    "updated_at": "2026-11-30T18:43:07+00:00"
   }
 }

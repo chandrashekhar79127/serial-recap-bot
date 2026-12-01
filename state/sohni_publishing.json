@@ -404,5 +404,19 @@
     },
     "source_episode": "49",
     "updated_at": "2026-11-30T18:45:35+00:00"
+  },
+  "yfczvUnsSts": {
+    "source_video_id": "yfczvUnsSts",
+    "platforms": {
+      "youtube": {
+        "status": "success",
+        "attempts": 0,
+        "updated_at": "2026-12-01T18:46:48+00:00",
+        "media_id": "2-yLlXwFyyo",
+        "error": ""
+      }
+    },
+    "source_episode": "50",
+    "updated_at": "2026-12-01T18:46:48+00:00"
   }
 }

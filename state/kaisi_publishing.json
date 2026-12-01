@@ -404,5 +404,19 @@
     },
     "source_episode": "127",
     "updated_at": "2026-11-30T18:43:07+00:00"
+  },
+  "CBw2zZm6MiA": {
+    "source_video_id": "CBw2zZm6MiA",
+    "platforms": {
+      "youtube": {
+        "status": "success",
+        "attempts": 0,
+        "updated_at": "2026-12-01T18:46:06+00:00",
+        "media_id": "lLCayrhpJ74",
+        "error": ""
+      }
+    },
+    "source_episode": "128",
+    "updated_at": "2026-12-01T18:46:06+00:00"
   }
 }

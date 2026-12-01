@@ -376,5 +376,19 @@
     },
     "source_episode": "265",
     "updated_at": "2026-11-30T18:45:33+00:00"
+  },
+  "k7nsWw-YEjc": {
+    "source_video_id": "k7nsWw-YEjc",
+    "platforms": {
+      "youtube": {
+        "status": "success",
+        "attempts": 0,
+        "updated_at": "2026-12-01T18:42:18+00:00",
+        "media_id": "MjzPeyBQvE4",
+        "error": ""
+      }
+    },
+    "source_episode": "266",
+    "updated_at": "2026-12-01T18:42:18+00:00"
   }
 }

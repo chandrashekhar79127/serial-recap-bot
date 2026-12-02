@@ -390,5 +390,19 @@
     },
     "source_episode": "266",
     "updated_at": "2026-12-01T18:42:18+00:00"
+  },
+  "Euf1ylVuXv0": {
+    "source_video_id": "Euf1ylVuXv0",
+    "platforms": {
+      "youtube": {
+        "status": "success",
+        "attempts": 0,
+        "updated_at": "2026-12-02T18:43:25+00:00",
+        "media_id": "w1M1SEdzX8s",
+        "error": ""
+      }
+    },
+    "source_episode": "267",
+    "updated_at": "2026-12-02T18:43:25+00:00"
   }
 }

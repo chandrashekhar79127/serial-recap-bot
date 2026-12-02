@@ -488,5 +488,19 @@
     },
     "source_episode": "1226",
     "updated_at": "2026-12-01T18:43:33+00:00"
+  },
+  "QHsWDbn4ovs": {
+    "source_video_id": "QHsWDbn4ovs",
+    "platforms": {
+      "youtube": {
+        "status": "success",
+        "attempts": 0,
+        "updated_at": "2026-12-02T18:44:55+00:00",
+        "media_id": "aAp7Enx4yGI",
+        "error": ""
+      }
+    },
+    "source_episode": "1227",
+    "updated_at": "2026-12-02T18:44:55+00:00"
   }
 }

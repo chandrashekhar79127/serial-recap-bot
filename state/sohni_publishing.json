@@ -418,5 +418,19 @@
     },
     "source_episode": "50",
     "updated_at": "2026-12-01T18:46:48+00:00"
+  },
+  "wxbakLAMR7g": {
+    "source_video_id": "wxbakLAMR7g",
+    "platforms": {
+      "youtube": {
+        "status": "success",
+        "attempts": 0,
+        "updated_at": "2026-12-02T18:44:27+00:00",
+        "media_id": "oRdRMfujsgk",
+        "error": ""
+      }
+    },
+    "source_episode": "51",
+    "updated_at": "2026-12-02T18:44:27+00:00"
   }
 }

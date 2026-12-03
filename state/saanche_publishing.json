@@ -208,5 +208,19 @@
     },
     "source_episode": "27",
     "updated_at": "2026-12-02T18:44:57+00:00"
+  },
+  "Vb0mnaXHmmk": {
+    "source_video_id": "Vb0mnaXHmmk",
+    "platforms": {
+      "youtube": {
+        "status": "success",
+        "attempts": 0,
+        "updated_at": "2026-12-03T18:45:50+00:00",
+        "media_id": "gU2wGLWyRkI",
+        "error": ""
+      }
+    },
+    "source_episode": "28",
+    "updated_at": "2026-12-03T18:45:50+00:00"
   }
 }

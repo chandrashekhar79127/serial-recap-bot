@@ -404,5 +404,19 @@
     },
     "source_episode": "267",
     "updated_at": "2026-12-02T18:43:25+00:00"
+  },
+  "1XKnBHIP-pM": {
+    "source_video_id": "1XKnBHIP-pM",
+    "platforms": {
+      "youtube": {
+        "status": "success",
+        "attempts": 0,
+        "updated_at": "2026-12-03T18:46:10+00:00",
+        "media_id": "4hnK_HFKbCU",
+        "error": ""
+      }
+    },
+    "source_episode": "268",
+    "updated_at": "2026-12-03T18:46:10+00:00"
   }
 }

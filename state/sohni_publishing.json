@@ -432,5 +432,19 @@
     },
     "source_episode": "51",
     "updated_at": "2026-12-02T18:44:27+00:00"
+  },
+  "H-SOJ2IEGao": {
+    "source_video_id": "H-SOJ2IEGao",
+    "platforms": {
+      "youtube": {
+        "status": "success",
+        "attempts": 0,
+        "updated_at": "2026-12-03T18:46:24+00:00",
+        "media_id": "vj9gMGuVoV4",
+        "error": ""
+      }
+    },
+    "source_episode": "52",
+    "updated_at": "2026-12-03T18:46:24+00:00"
   }
 }

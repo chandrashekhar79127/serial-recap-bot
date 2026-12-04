@@ -418,5 +418,19 @@
     },
     "source_episode": "268",
     "updated_at": "2026-12-03T18:46:10+00:00"
+  },
+  "jRX96R2EktE": {
+    "source_video_id": "jRX96R2EktE",
+    "platforms": {
+      "youtube": {
+        "status": "success",
+        "attempts": 0,
+        "updated_at": "2026-12-04T18:45:11+00:00",
+        "media_id": "r7k6qDZgUZ4",
+        "error": ""
+      }
+    },
+    "source_episode": "269",
+    "updated_at": "2026-12-04T18:45:11+00:00"
   }
 }

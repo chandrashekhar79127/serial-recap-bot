@@ -446,5 +446,19 @@
     },
     "source_episode": "130",
     "updated_at": "2026-12-03T18:48:06+00:00"
+  },
+  "I-vEzUhwFfI": {
+    "source_video_id": "I-vEzUhwFfI",
+    "platforms": {
+      "youtube": {
+        "status": "success",
+        "attempts": 0,
+        "updated_at": "2026-12-04T18:43:41+00:00",
+        "media_id": "3GGLiVx3tf8",
+        "error": ""
+      }
+    },
+    "source_episode": "131",
+    "updated_at": "2026-12-04T18:43:41+00:00"
   }
 }

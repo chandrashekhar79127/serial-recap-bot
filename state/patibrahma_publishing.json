@@ -446,5 +446,19 @@
     },
     "source_episode": "484",
     "updated_at": "2026-12-03T18:42:49+00:00"
+  },
+  "cn47hDcph18": {
+    "source_video_id": "cn47hDcph18",
+    "platforms": {
+      "youtube": {
+        "status": "success",
+        "attempts": 0,
+        "updated_at": "2026-12-04T18:44:54+00:00",
+        "media_id": "l--zbSMo-P4",
+        "error": ""
+      }
+    },
+    "source_episode": "485",
+    "updated_at": "2026-12-04T18:44:54+00:00"
   }
 }

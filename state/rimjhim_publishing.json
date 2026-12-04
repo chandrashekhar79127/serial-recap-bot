@@ -474,5 +474,19 @@
     },
     "source_episode": "414",
     "updated_at": "2026-12-03T18:52:10+00:00"
+  },
+  "l4vFCVAoWYw": {
+    "source_video_id": "l4vFCVAoWYw",
+    "platforms": {
+      "youtube": {
+        "status": "success",
+        "attempts": 0,
+        "updated_at": "2026-12-04T18:46:20+00:00",
+        "media_id": "sJtZkcrGzsk",
+        "error": ""
+      }
+    },
+    "source_episode": "415",
+    "updated_at": "2026-12-04T18:46:20+00:00"
   }
 }

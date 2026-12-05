@@ -530,5 +530,19 @@
     },
     "source_episode": "1229",
     "updated_at": "2026-12-04T18:48:50+00:00"
+  },
+  "-exxq-UD88g": {
+    "source_video_id": "-exxq-UD88g",
+    "platforms": {
+      "youtube": {
+        "status": "success",
+        "attempts": 0,
+        "updated_at": "2026-12-05T18:47:36+00:00",
+        "media_id": "8Upzl8YW7v8",
+        "error": ""
+      }
+    },
+    "source_episode": "1230",
+    "updated_at": "2026-12-05T18:47:36+00:00"
   }
 }

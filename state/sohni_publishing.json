@@ -460,5 +460,19 @@
     },
     "source_episode": "53",
     "updated_at": "2026-12-04T18:48:42+00:00"
+  },
+  "_4A736Gjuvw": {
+    "source_video_id": "_4A736Gjuvw",
+    "platforms": {
+      "youtube": {
+        "status": "success",
+        "attempts": 0,
+        "updated_at": "2026-12-05T18:47:33+00:00",
+        "media_id": "0ICSpwxo3wA",
+        "error": ""
+      }
+    },
+    "source_episode": "54",
+    "updated_at": "2026-12-05T18:47:33+00:00"
   }
 }

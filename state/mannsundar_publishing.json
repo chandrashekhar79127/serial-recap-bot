@@ -502,5 +502,19 @@
     },
     "source_episode": "1808",
     "updated_at": "2026-12-04T18:47:33+00:00"
+  },
+  "SSLDyqDrvo8": {
+    "source_video_id": "SSLDyqDrvo8",
+    "platforms": {
+      "youtube": {
+        "status": "success",
+        "attempts": 0,
+        "updated_at": "2026-12-05T18:56:05+00:00",
+        "media_id": "zu0GvHBiKRQ",
+        "error": ""
+      }
+    },
+    "source_episode": "1809",
+    "updated_at": "2026-12-05T18:56:05+00:00"
   }
 }

@@ -45,17 +45,17 @@ GitHub's internal `schedule:` cron frequently delays runs by 30–90 minutes or 
 
 ## Facebook Page publishing
 
-The workflow publishes the landscape MP4 (`output/<show>_<source-video-id>.mp4`) and generated description directly to the configured Page using Meta's resumable upload API. Facebook publishing is enabled in the workflow; set the manual Actions `upload` input to `false` for a render-only run.
+The workflow publishes the landscape MP4 (`output/<show>_<source-video-id>.mp4`) and generated description directly to the configured Page. Facebook publishing is enabled in the workflow; set the manual Actions `upload` input to `false` for a render-only run.
 
 ### Architecture and outputs
 
 The pipeline analyzes an episode once, synthesizes narration once, and generates illustrations once. YouTube is used only to discover and fetch the source episode; no YouTube upload credentials are used.
 
-`recap/facebook.py` uses Meta's documented resumable upload session to upload a local MP4, then publishes the returned upload handle to the configured Page's `/videos` endpoint. The flow does not need a public video URL.
+`recap/facebook.py` uploads the local MP4 directly to the configured Page's `/videos` endpoint using the Page ID and Page access token. It does not need an app ID, a separate user token, or a public video URL.
 
 Each Facebook publish is recorded in `state/<show>_publishing.json`, separately from episode-processing state. Successful publishes are skipped on retries. Definite failures are eligible for retry on a later workflow run. Timed-out publishing requests and abandoned `in_progress` attempts are marked unresolved and are **not** blindly retried, because Meta may already have published the video. Workflow-level concurrency prevents overlapping batches.
 
-The publisher follows Meta's official [Facebook Page video publishing and resumable upload documentation](https://developers.facebook.com/documentation/video-api/guides/publishing). The Graph API version defaults to `v26.0`; verify Meta's current docs and changelog before upgrading.
+The publisher follows Meta's official [Facebook Page video publishing documentation](https://developers.facebook.com/documentation/video-api/guides/publishing). The Graph API version defaults to `v26.0`; verify Meta's current docs and changelog before upgrading.
 
 ### Episode-aware thumbnail artwork
 
@@ -75,9 +75,9 @@ Use `.env.example` as a list of supported environment variables. The application
 
 ### Configure the Facebook Page and Meta tokens
 
-1. Create a Meta developer app. Use a Facebook Page whose operator has the Page `CREATE_CONTENT` task, and grant the app user `pages_show_list`, `pages_read_engagement`, and `pages_manage_posts`. Complete any business verification or app review/Advanced Access steps Meta requires.
-2. Obtain the Page ID, Page access token, Meta app ID, and a User access token for the resumable upload session. The Page token and User token are separate values.
-3. Store tokens as GitHub Actions **Secrets** (or local environment values), never as repository variables or committed files. Page ID and App ID are identifiers, not access tokens. A Meta app secret is not needed by these publishing requests.
+1. Use a Facebook Page whose operator has the Page `CREATE_CONTENT` task. Obtain a Page access token authorized for the Page with the `pages_manage_posts` permission; complete any business verification or app review/Advanced Access steps Meta requires.
+2. Obtain the Facebook Page ID and Page access token. The runtime uploader only needs those two values.
+3. Store the Page access token as a GitHub Actions **Secret** (or local environment value), never as a repository variable or committed file. The Page ID is an identifier, not an access token. A Meta app secret is not needed by this uploader.
 4. Follow Meta's current token-expiration and renewal guidance. Renew/re-authorize tokens through Meta's supported flow before expiry, then update the corresponding secret. If a permission is revoked, resolve it in Meta Business settings and reauthorize; never place tokens in logs or issue reports.
 
 ### Environment variables and GitHub Actions settings
@@ -86,9 +86,7 @@ Use `.env.example` as a list of supported environment variables. The application
 | --- | --- | --- |
 | `GEMINI_API_KEY` | **Secret (required)** | Analyzes the source episode and creates the recap script |
 | `FACEBOOK_PAGE_ACCESS_TOKEN` | **Secret (required)** | Publishes the video to the Facebook Page |
-| `META_USER_ACCESS_TOKEN` | **Secret (required)** | Creates and uploads the resumable video session |
 | `FACEBOOK_PAGE_ID` | Repository variable (required) | Destination Facebook Page |
-| `META_APP_ID` | Repository variable (required) | Meta app used for the resumable upload session |
 | `CLOUDFLARE_ACCOUNT_ID` | Secret | Cloudflare Workers AI account for fallback scene and thumbnail generation |
 | `CLOUDFLARE_API_TOKEN` | Secret | Cloudflare Workers AI API token for image generation |
 | `HF_FLUX_SPACE` | Optional repository variable | FLUX fallback after DeepAI and Cloudflare |
@@ -110,7 +108,7 @@ Use `.env.example` as a list of supported environment variables. The application
 
   This still uses the configured analysis, image, and voice services to render the episode, but it does not publish to Facebook. Preview the MP4 in `output/`.
 - **Automated tests:** `python -m unittest discover -s tests -v`. These tests mock Meta APIs and use synthetic FFmpeg audio/video; they do not require credentials or publish content.
-- **Read-only Meta token check:** run `recap.yml` manually with `validate_meta_tokens=true`. It checks the Facebook Page and User tokens without uploading or publishing.
+- **Read-only Meta token check:** run `recap.yml` manually with `validate_meta_tokens=true`. It checks the Page ID and Page access token without uploading or publishing.
 - To publish, configure the required Page settings/secrets and run the workflow with `upload=true`.
 
 ### Partial failures and troubleshooting

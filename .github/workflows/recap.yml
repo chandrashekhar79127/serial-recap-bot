@@ -87,8 +87,6 @@ jobs:
           FACEBOOK_ENABLED: "true"
           FACEBOOK_PAGE_ID: ${{ vars.FACEBOOK_PAGE_ID }}
           FACEBOOK_PAGE_ACCESS_TOKEN: ${{ secrets.FACEBOOK_PAGE_ACCESS_TOKEN }}
-          META_APP_ID: ${{ vars.META_APP_ID }}
-          META_USER_ACCESS_TOKEN: ${{ secrets.META_USER_ACCESS_TOKEN }}
           META_GRAPH_API_VERSION: ${{ vars.META_GRAPH_API_VERSION || 'v26.0' }}
           FACEBOOK_DESCRIPTION: ${{ vars.FACEBOOK_DESCRIPTION }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID || secrets.CF_ACCOUNT_ID }}
@@ -151,8 +149,6 @@ jobs:
         env:
           FACEBOOK_PAGE_ID: ${{ vars.FACEBOOK_PAGE_ID }}
           FACEBOOK_PAGE_ACCESS_TOKEN: ${{ secrets.FACEBOOK_PAGE_ACCESS_TOKEN }}
-          META_APP_ID: ${{ vars.META_APP_ID }}
-          META_USER_ACCESS_TOKEN: ${{ secrets.META_USER_ACCESS_TOKEN }}
           META_GRAPH_API_VERSION: ${{ vars.META_GRAPH_API_VERSION || 'v26.0' }}
         run: |
           python - <<'PY'
@@ -164,36 +160,24 @@ jobs:
 
           version = os.environ["META_GRAPH_API_VERSION"]
           failed = False
-          app_id = os.environ.get("META_APP_ID", "")
-          if not app_id:
-              print("Meta app ID: NOT CONFIGURED (repository variable META_APP_ID is missing)")
+          page_id = os.environ.get("FACEBOOK_PAGE_ID", "")
+          page_token = os.environ.get("FACEBOOK_PAGE_ACCESS_TOKEN", "")
+          if not page_id or not page_token:
+              print("Facebook Page settings: NOT CONFIGURED (Page ID variable or Page token secret is missing)")
               failed = True
-          checks = [
-              ("Facebook Page token", os.environ.get("FACEBOOK_PAGE_ID", ""),
-               os.environ.get("FACEBOOK_PAGE_ACCESS_TOKEN", ""), "name"),
-              ("Facebook user token", "me",
-               os.environ.get("META_USER_ACCESS_TOKEN", ""), "id"),
-          ]
-          for label, account_id, token, field in checks:
-              if not account_id or not token:
-                  print(f"{label}: NOT CONFIGURED (account ID or token secret is missing)")
-                  failed = True
-                  continue
-              url = f"https://graph.facebook.com/{version}/{account_id}?fields={field}"
+          else:
+              url = f"https://graph.facebook.com/{version}/{page_id}?fields=name"
               request = urllib.request.Request(
-                  url, headers={"Authorization": f"Bearer {token}"}
+                  url, headers={"Authorization": f"Bearer {page_token}"}
               )
               try:
                   with urllib.request.urlopen(request, timeout=30) as response:
                       result = json.loads(response.read())
-                  if account_id != "me" and str(result.get("id")) != account_id:
-                      print(f"{label}: FAILED (returned account ID did not match configured ID)")
-                      failed = True
-                  elif account_id == "me" and not result.get("id"):
-                      print(f"{label}: FAILED (Meta did not return a user ID)")
+                  if str(result.get("id")) != page_id:
+                      print("Facebook Page token: FAILED (returned Page ID did not match configured ID)")
                       failed = True
                   else:
-                      print(f"{label}: VALID (read access confirmed)")
+                      print("Facebook Page token: VALID (read access confirmed)")
               except urllib.error.HTTPError as error:
                   try:
                       body = json.loads(error.read())
@@ -202,10 +186,10 @@ jobs:
                       code = details.get("code", "unknown")
                   except (ValueError, AttributeError):
                       message, code = "unreadable API error response", "unknown"
-                  print(f"{label}: INVALID (HTTP {error.code}, Meta code {code}: {message})")
+                  print(f"Facebook Page token: INVALID (HTTP {error.code}, Meta code {code}: {message})")
                   failed = True
               except (urllib.error.URLError, TimeoutError, ValueError) as error:
-                  print(f"{label}: CHECK FAILED ({type(error).__name__}: {error})")
+                  print(f"Facebook Page token: CHECK FAILED ({type(error).__name__}: {error})")
                   failed = True
           sys.exit(1 if failed else 0)
           PY

@@ -12,5 +12,20 @@
     },
     "source_episode": "1809",
     "updated_at": "2026-12-06T06:51:38+00:00"
+  },
+  "LKFArTlbwpM": {
+    "source_video_id": "LKFArTlbwpM",
+    "platforms": {
+      "facebook": {
+        "status": "success",
+        "attempts": 1,
+        "updated_at": "2026-12-06T18:44:37+00:00",
+        "media_id": "1125391130299082",
+        "error": "",
+        "scheduled_publish_time": "2026-12-07T07:30:00+00:00"
+      }
+    },
+    "source_episode": "1810",
+    "updated_at": "2026-12-06T18:44:37+00:00"
   }
 }

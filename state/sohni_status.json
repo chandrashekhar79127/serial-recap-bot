@@ -1,0 +1,12 @@
+{
+  "show": "sohni",
+  "status": "no_new_episode",
+  "date_ist": "2026-12-06",
+  "timestamp_ist": "2026-12-06 12:14:51 IST",
+  "source_video_id": "",
+  "source_episode": "",
+  "target_episode": "",
+  "facebook_video_id": "",
+  "error": "",
+  "log_tail": "== Sohni Aur Nahi Koi Honi | test=False | Facebook upload=True\n1/7 find episode\n   uploads via RSS: 15\n   no new unseen full episode for this show right now\n"
+}

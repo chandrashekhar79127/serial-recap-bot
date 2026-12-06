@@ -85,7 +85,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           HF_FLUX_SPACE: ${{ vars.HF_FLUX_SPACE || 'https://black-forest-labs-flux-1-schnell.hf.space' }}
           FACEBOOK_ENABLED: "true"
-          FACEBOOK_PAGE_ID: ${{ vars.FACEBOOK_PAGE_ID }}
+          FACEBOOK_PAGE_ID: ${{ vars.FACEBOOK_PAGE_ID || secrets.FACEBOOK_PAGE_ID }}
           FACEBOOK_PAGE_ACCESS_TOKEN: ${{ secrets.FACEBOOK_PAGE_ACCESS_TOKEN }}
           META_GRAPH_API_VERSION: ${{ vars.META_GRAPH_API_VERSION || 'v26.0' }}
           FACEBOOK_DESCRIPTION: ${{ vars.FACEBOOK_DESCRIPTION }}
@@ -147,7 +147,7 @@ jobs:
     steps:
       - name: Check Facebook credentials without publishing
         env:
-          FACEBOOK_PAGE_ID: ${{ vars.FACEBOOK_PAGE_ID }}
+          FACEBOOK_PAGE_ID: ${{ vars.FACEBOOK_PAGE_ID || secrets.FACEBOOK_PAGE_ID }}
           FACEBOOK_PAGE_ACCESS_TOKEN: ${{ secrets.FACEBOOK_PAGE_ACCESS_TOKEN }}
           META_GRAPH_API_VERSION: ${{ vars.META_GRAPH_API_VERSION || 'v26.0' }}
         run: |
@@ -163,7 +163,7 @@ jobs:
           page_id = os.environ.get("FACEBOOK_PAGE_ID", "")
           page_token = os.environ.get("FACEBOOK_PAGE_ACCESS_TOKEN", "")
           if not page_id or not page_token:
-              print("Facebook Page settings: NOT CONFIGURED (Page ID variable or Page token secret is missing)")
+              print("Facebook Page settings: NOT CONFIGURED (Page ID variable/secret or Page token secret is missing)")
               failed = True
           else:
               url = f"https://graph.facebook.com/{version}/{page_id}?fields=name"

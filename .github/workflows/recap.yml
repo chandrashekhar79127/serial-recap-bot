@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       validate_meta_tokens:
-        description: "Read-only check of Facebook and Instagram credentials; does not publish"
+        description: "Read-only check of Facebook credentials; does not publish"
         type: boolean
         default: false
       only_show:
@@ -23,13 +23,9 @@ on:
         type: boolean
         default: false
       upload:
-        description: "Upload to YouTube (ON = uploads & schedules for 9 AM - 4 PM IST slots)"
+        description: "Publish the recap video to the Facebook Page"
         type: boolean
         default: true
-      publish_now:
-        description: "Publish immediately? (Keep OFF/false so videos schedule for 9,10,11,12,1,2,3,4 AM-PM IST)"
-        type: boolean
-        default: false
 
 permissions:
   contents: write
@@ -84,31 +80,20 @@ jobs:
           SHOW_KEY: ${{ matrix.show }}
           EVENT_NAME: ${{ github.event_name }}
           VIDEO_ID: ${{ inputs.video_id }}
-          PUBLISH_NOW: ${{ inputs.publish_now || 'false' }}
           DO_UPLOAD: ${{ github.event_name == 'repository_dispatch' && 'true' || inputs.upload }}
           TEST_MODE: ${{ github.event_name == 'repository_dispatch' && 'false' || inputs.test_mode }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           HF_FLUX_SPACE: ${{ vars.HF_FLUX_SPACE || 'https://black-forest-labs-flux-1-schnell.hf.space' }}
-          YT_API_KEY: ${{ secrets.YT_API_KEY }}
-          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
-          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
-          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
-          FACEBOOK_ENABLED: ${{ vars.FACEBOOK_ENABLED || 'false' }}
+          FACEBOOK_ENABLED: "true"
           FACEBOOK_PAGE_ID: ${{ vars.FACEBOOK_PAGE_ID }}
           FACEBOOK_PAGE_ACCESS_TOKEN: ${{ secrets.FACEBOOK_PAGE_ACCESS_TOKEN }}
           META_APP_ID: ${{ vars.META_APP_ID }}
           META_USER_ACCESS_TOKEN: ${{ secrets.META_USER_ACCESS_TOKEN }}
-          INSTAGRAM_ENABLED: ${{ vars.INSTAGRAM_ENABLED || 'false' }}
-          INSTAGRAM_USER_ID: ${{ vars.INSTAGRAM_USER_ID }}
-          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
           META_GRAPH_API_VERSION: ${{ vars.META_GRAPH_API_VERSION || 'v26.0' }}
-          RENDER_VERTICAL: ${{ vars.RENDER_VERTICAL || 'false' }}
           FACEBOOK_DESCRIPTION: ${{ vars.FACEBOOK_DESCRIPTION }}
-          INSTAGRAM_CAPTION: ${{ vars.INSTAGRAM_CAPTION }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID || secrets.CF_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN || secrets.CF_API_TOKEN }}
           POLLINATIONS_TOKEN: ${{ secrets.POLLINATIONS_TOKEN }}
-          UPLOAD_PRIVACY: ${{ vars.UPLOAD_PRIVACY }}
           SERIAL_CHANNEL_NAME: ${{ vars.SERIAL_CHANNEL_NAME }}
           SERIAL_VOICE: ${{ vars.SERIAL_VOICE }}
           MUSIC_VOLUME: ${{ vars.MUSIC_VOLUME }}
@@ -162,13 +147,12 @@ jobs:
     runs-on: ubuntu-24.04
     permissions: {}
     steps:
-      - name: Check Facebook and Instagram credentials without publishing
+      - name: Check Facebook credentials without publishing
         env:
           FACEBOOK_PAGE_ID: ${{ vars.FACEBOOK_PAGE_ID }}
           FACEBOOK_PAGE_ACCESS_TOKEN: ${{ secrets.FACEBOOK_PAGE_ACCESS_TOKEN }}
+          META_APP_ID: ${{ vars.META_APP_ID }}
           META_USER_ACCESS_TOKEN: ${{ secrets.META_USER_ACCESS_TOKEN }}
-          INSTAGRAM_USER_ID: ${{ vars.INSTAGRAM_USER_ID }}
-          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
           META_GRAPH_API_VERSION: ${{ vars.META_GRAPH_API_VERSION || 'v26.0' }}
         run: |
           python - <<'PY'
@@ -179,15 +163,17 @@ jobs:
           import urllib.request
 
           version = os.environ["META_GRAPH_API_VERSION"]
+          failed = False
+          app_id = os.environ.get("META_APP_ID", "")
+          if not app_id:
+              print("Meta app ID: NOT CONFIGURED (repository variable META_APP_ID is missing)")
+              failed = True
           checks = [
               ("Facebook Page token", os.environ.get("FACEBOOK_PAGE_ID", ""),
                os.environ.get("FACEBOOK_PAGE_ACCESS_TOKEN", ""), "name"),
               ("Facebook user token", "me",
                os.environ.get("META_USER_ACCESS_TOKEN", ""), "id"),
-              ("Instagram account token", os.environ.get("INSTAGRAM_USER_ID", ""),
-               os.environ.get("INSTAGRAM_ACCESS_TOKEN", ""), "username"),
           ]
-          failed = False
           for label, account_id, token, field in checks:
               if not account_id or not token:
                   print(f"{label}: NOT CONFIGURED (account ID or token secret is missing)")

@@ -17,7 +17,7 @@
  *         and automatically re-runs any failed show job.
  */
 
-const GITHUB_OWNER = "rishuwrites";
+const GITHUB_OWNER = "chandrashekhar79127";
 const GITHUB_REPO  = "serial-recap-bot";
 const WORKFLOW_FILE = "recap.yml";
 const BRANCH        = "main";
@@ -50,7 +50,7 @@ function setupTriggers() {
 }
 
 /**
- * Fires at 12:00 AM IST every night to generate & schedule all 9 videos, including Saanche at 12:30 PM IST.
+ * Fires at 12:00 AM IST every night to generate and publish recaps for all 9 shows.
  */
 function triggerNightly12AM() {
   dispatchWorkflow("all");
@@ -168,7 +168,6 @@ function dispatchWorkflow(onlyShow) {
       video_id: "",
       test_mode: "false",
       upload: "true",
-      publish_now: "false"
     }
   };
   const res = UrlFetchApp.fetch(url, {

@@ -1,4 +1,4 @@
-"""Atomic, per-show social publishing state kept separate from YouTube episode state."""
+"""Atomic, per-show Facebook publishing state kept separate from episode state."""
 import datetime as dt
 import json
 import os

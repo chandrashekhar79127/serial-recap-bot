@@ -1,5 +1,4 @@
 import json
-import os
 import sys
 import tempfile
 import unittest
@@ -12,12 +11,8 @@ sys.path.insert(0, str(ROOT / "recap"))
 
 import config
 import facebook
-import instagram
+import feed
 import publishing_state
-import render
-import vertical
-import youtube
-from PIL import Image
 
 
 class FakeResponse:
@@ -31,24 +26,21 @@ class FakeResponse:
 
 
 class PublishingStateTests(unittest.TestCase):
-    def test_destination_state_is_independent_and_persistent(self):
+    def test_facebook_state_is_persistent(self):
         with tempfile.TemporaryDirectory() as folder:
             publishing_state.update("kaisi", "source-1", "facebook", "in_progress", base=folder)
             publishing_state.update("kaisi", "source-1", "facebook", "success", media_id="fb-1", base=folder)
-            publishing_state.update("kaisi", "source-1", "instagram", "failed", error="permission denied", base=folder)
 
             self.assertEqual(publishing_state.platform_status("kaisi", "source-1", "facebook", folder), "success")
-            self.assertEqual(publishing_state.platform_status("kaisi", "source-1", "instagram", folder), "failed")
-            self.assertEqual(publishing_state.failed_platforms("kaisi", ["facebook", "instagram"], folder), "source-1")
             entry = publishing_state.get_entry("kaisi", "source-1", folder)
             self.assertEqual(entry["platforms"]["facebook"]["media_id"], "fb-1")
             saved = json.loads((Path(folder) / "state" / "kaisi_publishing.json").read_text(encoding="utf-8"))
-            self.assertEqual(saved["source-1"]["platforms"]["instagram"]["error"], "permission denied")
+            self.assertEqual(saved["source-1"]["platforms"]["facebook"]["status"], "success")
 
     def test_uncertain_result_is_not_returned_for_automatic_retry(self):
         with tempfile.TemporaryDirectory() as folder:
-            publishing_state.update("kaisi", "source-1", "instagram", "uncertain", base=folder)
-            self.assertEqual(publishing_state.failed_platforms("kaisi", ["instagram"], folder), "")
+            publishing_state.update("kaisi", "source-1", "facebook", "uncertain", base=folder)
+            self.assertEqual(publishing_state.failed_platforms("kaisi", ["facebook"], folder), "")
 
     def test_concurrent_workers_can_claim_a_destination_only_once(self):
         with tempfile.TemporaryDirectory() as folder:
@@ -124,116 +116,26 @@ class FacebookPublisherTests(unittest.TestCase):
             facebook.publish_video("missing.mp4", page_id="page", page_token="token", app_id="app", user_token="")
 
 
-class InstagramPublisherTests(unittest.TestCase):
-    def test_local_resumable_reel_flow_and_status_polling(self):
+class FacebookOnlyFeedTests(unittest.TestCase):
+    def test_legacy_completed_episode_is_available_until_facebook_succeeds(self):
+        source = {
+            "id": "source-1",
+            "title": "Kaisi Teri Dillagi Full Episode Episode 10",
+            "published": "",
+        }
         with tempfile.TemporaryDirectory() as folder:
-            video_path = Path(folder) / "vertical.mp4"
-            video_path.write_bytes(b"synthetic-video")
-            created = FakeResponse({"id": "container-1"})
-            uploaded = FakeResponse({"success": True})
-            published = FakeResponse({"id": "media-1"})
-            with mock.patch.object(instagram.requests, "post", side_effect=[created, uploaded, published]) as post, \
-                    mock.patch.object(instagram.requests, "get", return_value=FakeResponse({"status_code": "FINISHED"})) as get, \
-                    mock.patch.object(instagram, "validate_video", return_value=12.0):
-                media_id = instagram.publish_reel(
-                    str(video_path), "caption", user_id="ig-user", access_token="secret", version="v26.0",
-                    poll_interval=0, max_polls=1,
+            state_dir = Path(folder) / "state"
+            state_dir.mkdir()
+            (state_dir / "kaisi.json").write_text(json.dumps(["source-1", "ep:10"]), encoding="utf-8")
+            with mock.patch.object(config, "BASE", folder), \
+                    mock.patch.object(feed, "recent_uploads", return_value=[source]):
+                episode = feed.find_episode("kaisi", allow_processed_for_facebook=True)
+                self.assertEqual(episode["id"], "source-1")
+
+                publishing_state.update(
+                    "kaisi", "source-1", "facebook", "success", media_id="page-video-1",
                 )
-
-        self.assertEqual(media_id, "media-1")
-        self.assertEqual(post.call_args_list[0].args[0], "https://graph.facebook.com/v26.0/ig-user/media")
-        self.assertEqual(post.call_args_list[0].kwargs["data"]["media_type"], "REELS")
-        self.assertEqual(post.call_args_list[0].kwargs["data"]["upload_type"], "resumable")
-        self.assertIn("/ig-api-upload/v26.0/container-1", post.call_args_list[1].args[0])
-        self.assertEqual(post.call_args_list[1].kwargs["headers"]["file_size"], "15")
-        self.assertIn("fields=status_code,status", get.call_args.args[0])
-        self.assertEqual(post.call_args_list[2].kwargs["data"]["creation_id"], "container-1")
-
-    def test_caption_limit_is_checked_before_requests(self):
-        with tempfile.TemporaryDirectory() as folder:
-            path = Path(folder) / "vertical.mp4"
-            path.write_bytes(b"video")
-            with mock.patch.object(instagram.requests, "post") as post:
-                with self.assertRaisesRegex(instagram.InstagramPublishError, "2,200"):
-                    instagram.publish_reel(str(path), "x" * 2201, user_id="id", access_token="token")
-            post.assert_not_called()
-
-    def test_expired_token_error_is_reported_without_disclosing_token(self):
-        response = FakeResponse({
-            "error": {"code": 190, "message": "Error validating access token: expired-secret"},
-        }, status_code=400)
-        with self.assertRaises(instagram.InstagramPublishError) as raised:
-            instagram._json(response, "expired-secret")
-        self.assertIn("190", str(raised.exception))
-        self.assertNotIn("expired-secret", str(raised.exception))
-
-    def test_failed_processing_status_stops_before_publish(self):
-        with tempfile.TemporaryDirectory() as folder:
-            video_path = Path(folder) / "vertical.mp4"
-            video_path.write_bytes(b"synthetic-video")
-            with mock.patch.object(instagram.requests, "post", side_effect=[
-                    FakeResponse({"id": "container-2"}), FakeResponse({"success": True})]) as post, \
-                    mock.patch.object(instagram, "validate_video", return_value=12.0), \
-                    mock.patch.object(instagram.requests, "get", return_value=FakeResponse({
-                        "status_code": "ERROR", "status": "Processing failed",
-                    })):
-                with self.assertRaisesRegex(instagram.InstagramPublishError, "processing failed"):
-                    instagram.publish_reel(
-                        str(video_path), user_id="ig-user", access_token="token", poll_interval=0, max_polls=1,
-                    )
-            self.assertEqual(post.call_count, 2)
-
-
-class CompatibilityAndVerticalTests(unittest.TestCase):
-    def test_existing_youtube_enablement_contract_is_unchanged(self):
-        with mock.patch.dict(os.environ, {
-            "YT_CLIENT_ID": "id", "YT_CLIENT_SECRET": "secret", "YT_REFRESH_TOKEN": "refresh",
-        }):
-            self.assertTrue(youtube.enabled())
-        with mock.patch.dict(os.environ, {"YT_CLIENT_ID": "", "YT_CLIENT_SECRET": "", "YT_REFRESH_TOKEN": ""}):
-            self.assertFalse(youtube.enabled())
-
-    def test_vertical_safe_area_and_ffmpeg_synthetic_render(self):
-        self.assertEqual(vertical.caption_position(), (1470, 230))
-        self.assertLess(vertical.CAPTION_TOP + vertical.CAPTION_HEIGHT, vertical.H - 100)
-        self.assertEqual((config.W, config.H), (1920, 1080))
-        self.assertEqual((config.VERTICAL_W, config.VERTICAL_H), (1080, 1920))
-
-        try:
-            render.find_font()
-        except SystemExit as exc:
-            self.skipTest(str(exc))
-
-        with tempfile.TemporaryDirectory() as folder:
-            frame = Path(folder) / "scene.png"
-            audio = Path(folder) / "voice.mp3"
-            music = Path(folder) / "music.wav"
-            output = Path(folder) / "vertical.mp4"
-            Image.new("RGB", (640, 360), (50, 90, 140)).save(frame)
-            import subprocess
-            subprocess.run([
-                "ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i",
-                "sine=frequency=440:duration=3.2", "-c:a", "libmp3lame", "-b:a", "160k", str(audio),
-            ], check=True)
-            subprocess.run([
-                "ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i",
-                "sine=frequency=440:duration=3.2", str(music),
-            ], check=True)
-
-            segment = {
-                "tag": "synthetic", "title": "आज की कहानी", "chip": "दृश्य १", "audio": str(audio),
-                "lines": ["कहानी शुरू होती है।"], "times": [(0.0, 3.2)],
-                "word_times": [[("कहानी", 0.0, 0.8), ("शुरू", 0.8, 1.6), ("होती", 1.6, 2.4), ("है।", 2.4, 3.2)]],
-                "img": 0,
-            }
-            vertical.render_episode([segment], [str(frame)], folder, str(output), str(music), 3.2)
-
-            probe = subprocess.check_output([
-                "ffprobe", "-v", "error", "-select_streams", "v:0",
-                "-show_entries", "stream=width,height", "-of", "csv=s=x:p=0", str(output),
-            ], text=True).strip()
-            self.assertAlmostEqual(instagram.validate_video(str(output)), 3.2, delta=0.15)
-        self.assertEqual(probe, "1080x1920")
+                self.assertIsNone(feed.find_episode("kaisi", allow_processed_for_facebook=True))
 
 
 if __name__ == "__main__":

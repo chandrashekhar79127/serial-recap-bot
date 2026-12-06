@@ -12,5 +12,20 @@
     },
     "source_episode": "416",
     "updated_at": "2026-12-06T06:53:57+00:00"
+  },
+  "PLh-KJDd_Nc": {
+    "source_video_id": "PLh-KJDd_Nc",
+    "platforms": {
+      "facebook": {
+        "status": "success",
+        "attempts": 1,
+        "updated_at": "2026-12-06T18:44:26+00:00",
+        "media_id": "1141619025247987",
+        "error": "",
+        "scheduled_publish_time": "2026-12-07T06:30:00+00:00"
+      }
+    },
+    "source_episode": "417",
+    "updated_at": "2026-12-06T18:44:26+00:00"
   }
 }

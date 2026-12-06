@@ -1,0 +1,12 @@
+{
+  "show": "atisundar",
+  "status": "partial_success",
+  "date_ist": "2026-12-06",
+  "timestamp_ist": "2026-12-06 11:53:47 IST",
+  "source_video_id": "-exxq-UD88g",
+  "source_episode": "1230",
+  "target_episode": "1232",
+  "facebook_video_id": "",
+  "error": "facebook failed: Missing required Facebook configuration: FACEBOOK_PAGE_ID",
+  "log_tail": "429\n  failed -> gemini-3.6-flash 503\n  analysed with gemini-3.5-flash\n  source thumbnail described with gemini-3.6-flash\n3/7 voice\n  voice: edge-tts (hi-IN-SwaraNeural)\n   narration 146s (2:26) \n4/7 illustrations\n    image ok via deepai (try 1)\n    image ok via deepai (try 1)\n    image ok via deepai (try 1)\n    image ok via deepai (try 1)\n    image ok via deepai (try 1)\n    image ok via deepai (try 1)\n    image ok via deepai (try 1)\n    image ok via deepai (try 1)\n    image ok via deepai (try 1)\n    image ok via deepai (try 1)\n    image ok via deepai (try 1)\n    image ok via deepai (try 1)\n    image ok via deepai (try 1)\n    image ok via deepai (try 1)\n    image ok via deepai (try 1)\n    image ok via deepai (try 1)\n    image ok via deepai (try 1)\n    image ok via deepai (try 1)\n    image ok via deepai (try 1)\n    image ok via deepai (try 1)\n    image ok via deepai (try 1)\n    image ok via deepai (try 1)\n    image ok via deepai (try 1)\n5/7 render\n   hook: 5s\n   s0: 10s\n   s1: 9s\n   s2: 10s\n   s3: 10s\n   s4: 10s\n   s5: 8s\n   s6: 10s\n   s7: 9s\n   s8: 9s\n   s9: 9s\n   s10: 8s\n   cliff: 7s\n   pred: 19s\n   outro: 10s\n   music: automatic background music (happy) -> auto_ambient_happy.m4a\n6/7 thumbnail + metadata\n    thumbnail art ok via deepai (try 1)\n   title: Mann Atisundar Ep 1232 (07 Dec) | परसों की कहानी + अनुमान | स्रोत Ep 1230 रिकैप | 18 tags\n7/7 Facebook Page upload\n   Facebook publishing failed: FacebookPublishError: Missing required Facebook configuration: FACEBOOK_PAGE_ID\n"
+}

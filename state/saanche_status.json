@@ -1,0 +1,12 @@
+{
+  "show": "saanche",
+  "status": "partial_success",
+  "date_ist": "2026-12-06",
+  "timestamp_ist": "2026-12-06 11:55:36 IST",
+  "source_video_id": "_KlSJT_ia0k",
+  "source_episode": "30",
+  "target_episode": "32",
+  "facebook_video_id": "",
+  "error": "facebook failed: Missing required Facebook configuration: FACEBOOK_PAGE_ID",
+  "log_tail": "1)\n    image ok via deepai (try 1)\n    image ok via deepai (try 1)\n    image ok via deepai (try 1)\n    image ok via deepai (try 1)\n    image ok via deepai (try 1)\n    image ok via deepai (try 1)\n    image ok via deepai (try 1)\n    image ok via deepai (try 1)\n    image ok via deepai (try 1)\n    image ok via deepai (try 1)\n    image ok via deepai (try 1)\n    image ok via deepai (try 1)\n    image ok via deepai (try 1)\n    image ok via deepai (try 1)\n    image ok via deepai (try 1)\n    image ok via deepai (try 1)\n    image ok via deepai (try 1)\n    image ok via deepai (try 1)\n    image ok via deepai (try 1)\n    image ok via deepai (try 1)\n    image ok via deepai (try 1)\n5/7 render\n   hook: 6s\n   s0: 11s\n   s1: 11s\n   s2: 9s\n   s3: 10s\n   s4: 10s\n   s5: 8s\n   s6: 10s\n   s7: 10s\n   s8: 9s\n   s9: 8s\n   s10: 11s\n   cliff: 7s\n   pred: 20s\n   outro: 10s\n   music: automatic background music (tense) -> auto_ambient_tense.m4a\n6/7 thumbnail + metadata\n    thumbnail deepai try 1/1: DeepAIUnavailableError: DeepAI generation failed (TimeoutError); stopping further DeepAI attempts\n    thumbnail flux try 1/1: AppError: You have exceeded your ZeroGPU quota (105s requested vs. 23s left). Try again in\n    thumbnail art ok via pollinations (try 1)\n   title: Saanche Darbar Ki Jai Dhyanu Bhagat Ki Amar Kahani Ep 32 (07 Dec) | परसों की कहानी + अनुमान | स्रो | 10 tags\n7/7 Facebook Page upload\n   Facebook publishing failed: FacebookPublishError: Missing required Facebook configuration: FACEBOOK_PAGE_ID\n"
+}

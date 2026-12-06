@@ -1,0 +1,12 @@
+{
+  "show": "sohni",
+  "status": "partial_success",
+  "date_ist": "2026-12-06",
+  "timestamp_ist": "2026-12-06 11:44:36 IST",
+  "source_video_id": "_4A736Gjuvw",
+  "source_episode": "54",
+  "target_episode": "56",
+  "facebook_video_id": "",
+  "error": "facebook failed: Missing required Facebook configuration: FACEBOOK_PAGE_ID",
+  "log_tail": "umbnail described with gemini-3.6-flash\n3/7 voice\n  voice: edge-tts (hi-IN-SwaraNeural)\n   narration 163s (2:42) \n4/7 illustrations\n    image ok via deepai (try 1)\n    image ok via deepai (try 1)\n    image ok via deepai (try 1)\n    image ok via deepai (try 1)\n    image ok via deepai (try 1)\n    image ok via deepai (try 1)\n    image ok via deepai (try 1)\n    image ok via deepai (try 1)\n    image ok via deepai (try 1)\n    image ok via deepai (try 1)\n    image ok via deepai (try 1)\n    image ok via deepai (try 1)\n    image ok via deepai (try 1)\n    image ok via deepai (try 1)\n    image ok via deepai (try 1)\n    image ok via deepai (try 1)\n    image ok via deepai (try 1)\n    image ok via deepai (try 1)\n    image ok via deepai (try 1)\n    image ok via deepai (try 1)\n    image ok via deepai (try 1)\n    image ok via deepai (try 1)\n    image ok via deepai (try 1)\n    image ok via deepai (try 1)\n    image ok via deepai (try 1)\n5/7 render\n   hook: 7s\n   s0: 11s\n   s1: 10s\n   s2: 8s\n   s3: 9s\n   s4: 9s\n   s5: 10s\n   s6: 9s\n   s7: 9s\n   s8: 9s\n   s9: 10s\n   s10: 10s\n   s11: 10s\n   cliff: 9s\n   pred: 21s\n   outro: 10s\n   music: automatic background music (shock) -> auto_ambient_shock.m4a\n6/7 thumbnail + metadata\n    thumbnail art ok via deepai (try 1)\n   title: Sohni Aur Nahi Koi Honi Ep 56 (07 Dec) | परसों की कहानी + अनुमान | स्रोत Ep 54 रिकैप | 13 tags\n7/7 Facebook Page upload\n   Facebook publishing failed: FacebookPublishError: Missing required Facebook configuration: FACEBOOK_PAGE_ID\n"
+}

@@ -1,0 +1,12 @@
+{
+  "show": "ishq",
+  "status": "partial_success",
+  "date_ist": "2026-12-06",
+  "timestamp_ist": "2026-12-06 11:44:43 IST",
+  "source_video_id": "dAgblv5Avc8",
+  "source_episode": "270",
+  "target_episode": "272",
+  "facebook_video_id": "",
+  "error": "facebook failed: Missing required Facebook configuration: FACEBOOK_PAGE_ID",
+  "log_tail": " thumbnail described with gemini-flash-latest\n3/7 voice\n  voice: edge-tts (hi-IN-SwaraNeural)\n   narration 181s (3:01) \n4/7 illustrations\n    image ok via deepai (try 1)\n    image ok via deepai (try 1)\n    image ok via deepai (try 1)\n    image ok via deepai (try 1)\n    image ok via deepai (try 1)\n    image ok via deepai (try 1)\n    image ok via deepai (try 1)\n    image ok via deepai (try 1)\n    image ok via deepai (try 1)\n    image ok via deepai (try 1)\n    image ok via deepai (try 1)\n    image ok via deepai (try 1)\n    image ok via deepai (try 1)\n    image ok via deepai (try 1)\n    image ok via deepai (try 1)\n    image ok via deepai (try 1)\n    image ok via deepai (try 1)\n    image ok via deepai (try 1)\n    image ok via deepai (try 1)\n    image ok via deepai (try 1)\n    image ok via deepai (try 1)\n    image ok via deepai (try 1)\n    image ok via deepai (try 1)\n    image ok via deepai (try 1)\n    image ok via deepai (try 1)\n5/7 render\n   hook: 7s\n   s0: 12s\n   s1: 12s\n   s2: 11s\n   s3: 11s\n   s4: 11s\n   s5: 11s\n   s6: 11s\n   s7: 11s\n   s8: 11s\n   s9: 10s\n   s10: 11s\n   s11: 11s\n   cliff: 11s\n   pred: 20s\n   outro: 10s\n   music: automatic background music (sad) -> auto_ambient_sad.m4a\n6/7 thumbnail + metadata\n    thumbnail art ok via deepai (try 1)\n   title: Ishq Junooni Ep 272 (07 Dec) | परसों की कहानी + अनुमान | स्रोत Ep 270 रिकैप | 19 tags\n7/7 Facebook Page upload\n   Facebook publishing failed: FacebookPublishError: Missing required Facebook configuration: FACEBOOK_PAGE_ID\n"
+}

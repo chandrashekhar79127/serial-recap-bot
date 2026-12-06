@@ -168,6 +168,7 @@ function dispatchWorkflow(onlyShow) {
       video_id: "",
       test_mode: "false",
       upload: "true",
+      publish_now: "false",
     }
   };
   const res = UrlFetchApp.fetch(url, {

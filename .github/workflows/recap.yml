@@ -23,9 +23,13 @@ on:
         type: boolean
         default: false
       upload:
-        description: "Publish the recap video to the Facebook Page"
+        description: "Upload and schedule the recap on the Facebook Page"
         type: boolean
         default: true
+      publish_now:
+        description: "Publish immediately instead of scheduling for the show's IST slot"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -80,6 +84,7 @@ jobs:
           SHOW_KEY: ${{ matrix.show }}
           EVENT_NAME: ${{ github.event_name }}
           VIDEO_ID: ${{ inputs.video_id }}
+          PUBLISH_NOW: ${{ inputs.publish_now || 'false' }}
           DO_UPLOAD: ${{ github.event_name == 'repository_dispatch' && 'true' || inputs.upload }}
           TEST_MODE: ${{ github.event_name == 'repository_dispatch' && 'false' || inputs.test_mode }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}

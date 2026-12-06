@@ -1,21 +1,21 @@
 # Serial recap bot (Dangal TV serials -> 2-3 min "motion comic" recaps), standalone repo
 
 ## Facebook-only publishing
-This bot publishes recap videos to a Facebook Page only. It reads Dangal TV's public YouTube feed to find source episodes, but it does not upload to YouTube or Instagram. Facebook uploads publish as soon as each show job finishes; the old YouTube publishing time slots no longer apply.
+This bot publishes recap videos to a Facebook Page only. It reads Dangal TV's public YouTube feed to find source episodes, but it does not upload to YouTube or Instagram. The midnight batch schedules each Facebook video for its show's IST slot; set the manual `publish_now` input to `true` to publish immediately instead.
 
 The daily batch covers these shows:
 
-| Show Key | Serial Name |
-| :--- | :--- |
-| `kaisi` | Kaisi Teri Dillagi (कैसी तेरी दिल्लगी) |
-| `bhabhi` | Hamari Bhabhi Number 1 (हमारी भाभी नंबर 1) |
-| `sohni` | Sohni Aur Nahi Koi Honi (सोहनी और नहीं कोई होनी) |
-| `rimjhim` | Rimjhim Choti Umar Bada Safar (रिमझिम छोटी उम्र बड़ा सफर) |
-| `mannsundar` | Mann Sundar (मन सुंदर) |
-| `atisundar` | Mann Atisundar (मन अतिसुंदर) |
-| `patibrahma` | Pati Brahmachari (पति ब्रह्मचारी) |
-| `ishq` | Ishq Junooni (इश्क़ जुनूनी) |
-| `saanche` | Saanche Darbar Ki Jai Dhyanu Bhagat Ki Amar Kahani (सांचे दरबार की जय ध्यानु भगत की अमर कहानी) |
+| Show Key | Serial Name | Daily Facebook slot (IST) |
+| :--- | :--- | :--- |
+| `kaisi` | Kaisi Teri Dillagi (कैसी तेरी दिल्लगी) | 09:00 AM |
+| `bhabhi` | Hamari Bhabhi Number 1 (हमारी भाभी नंबर 1) | 10:00 AM |
+| `sohni` | Sohni Aur Nahi Koi Honi (सोहनी और नहीं कोई होनी) | 11:00 AM |
+| `rimjhim` | Rimjhim Choti Umar Bada Safar (रिमझिम छोटी उम्र बड़ा सफर) | 12:00 PM |
+| `mannsundar` | Mann Sundar (मन सुंदर) | 01:00 PM |
+| `atisundar` | Mann Atisundar (मन अतिसुंदर) | 02:00 PM |
+| `patibrahma` | Pati Brahmachari (पति ब्रह्मचारी) | 03:00 PM |
+| `ishq` | Ishq Junooni (इश्क़ जुनूनी) | 04:00 PM |
+| `saanche` | Saanche Darbar Ki Jai Dhyanu Bhagat Ki Amar Kahani (सांचे दरबार की जय ध्यानु भगत की अमर कहानी) | 12:30 PM |
 
 Each uploaded video gets a generated description with the show name, source and target episode/date, show-specific Hindi/English search phrases and hashtags, the recap/prediction, and the official source episode link. Search terms are generated for the next-day (+1) and two-day-ahead (+2) episode/date only, not for the source day. The description identifies the upload as a recap, not as the full episode.
 
@@ -32,7 +32,7 @@ GitHub's internal `schedule:` cron frequently delays runs by 30–90 minutes or 
    - Create a free job at [cron-job.org](https://cron-job.org) set to **00:00 Asia/Kolkata (12:00 AM IST)**.
    - Method: `POST` to `https://api.github.com/repos/<OWNER>/<REPO>/actions/workflows/recap.yml/dispatches`
    - Headers: `Authorization: Bearer <YOUR_GITHUB_PAT>`, `Accept: application/vnd.github+json`
-   - Body: `{"ref":"main","inputs":{"only_show":"all","test_mode":"false","upload":"true"}}`
+   - Body: `{"ref":"main","inputs":{"only_show":"all","test_mode":"false","upload":"true","publish_now":"false"}}`
 
 ## Retry, Watchdog & Zero-Duplicate Protection
 1. **In-Job Log Capture & Auto-Retry (`recap.yml` & `main.py`)**:
@@ -45,15 +45,15 @@ GitHub's internal `schedule:` cron frequently delays runs by 30–90 minutes or 
 
 ## Facebook Page publishing
 
-The workflow publishes the landscape MP4 (`output/<show>_<source-video-id>.mp4`) and generated description directly to the configured Page. Facebook publishing is enabled in the workflow; set the manual Actions `upload` input to `false` for a render-only run.
+The workflow uploads the landscape MP4 (`output/<show>_<source-video-id>.mp4`) and generated description to the configured Page as a scheduled video for the table's slot. Facebook publishing is enabled in the workflow; set the manual Actions `upload` input to `false` for a render-only run, or `publish_now` to `true` to bypass scheduling.
 
 ### Architecture and outputs
 
 The pipeline analyzes an episode once, synthesizes narration once, and generates illustrations once. YouTube is used only to discover and fetch the source episode; no YouTube upload credentials are used.
 
-`recap/facebook.py` uploads the local MP4 directly to the configured Page's `/videos` endpoint using the Page ID and Page access token. It does not need an app ID, a separate user token, or a public video URL.
+`recap/facebook.py` uploads the local MP4 directly to the configured Page's `/videos` endpoint using the Page ID and Page access token. Scheduled uploads use Meta's `published=false` and `scheduled_publish_time` fields. If a scheduled slot has passed or is less than 10 minutes away, the next day's slot is selected. It does not need an app ID, a separate user token, or a public video URL.
 
-Each Facebook publish is recorded in `state/<show>_publishing.json`, separately from episode-processing state. Successful publishes are skipped on retries. Definite failures are eligible for retry on a later workflow run. Timed-out publishing requests and abandoned `in_progress` attempts are marked unresolved and are **not** blindly retried, because Meta may already have published the video. Workflow-level concurrency prevents overlapping batches.
+Each Facebook publish, including its scheduled time, is recorded in `state/<show>_publishing.json`, separately from episode-processing state. Successful schedules are skipped on retries. Definite failures are eligible for retry on a later workflow run. Timed-out publishing requests and abandoned `in_progress` attempts are marked unresolved and are **not** blindly retried, because Meta may already have accepted the video. Workflow-level concurrency prevents overlapping batches.
 
 The publisher follows Meta's official [Facebook Page video publishing documentation](https://developers.facebook.com/documentation/video-api/guides/publishing). The Graph API version defaults to `v26.0`; verify Meta's current docs and changelog before upgrading.
 
@@ -86,7 +86,8 @@ Use `.env.example` as a list of supported environment variables. The application
 | --- | --- | --- |
 | `GEMINI_API_KEY` | **Secret (required)** | Analyzes the source episode and creates the recap script |
 | `FACEBOOK_PAGE_ACCESS_TOKEN` | **Secret (required)** | Publishes the video to the Facebook Page |
-| `FACEBOOK_PAGE_ID` | Repository variable (required) | Destination Facebook Page |
+| `FACEBOOK_PAGE_ID` | Repository variable or Secret (required) | Destination Facebook Page; a variable is preferred |
+| `PUBLISH_NOW` | Workflow input / local environment; default `false` | Publish now instead of scheduling for the show's IST slot |
 | `CLOUDFLARE_ACCOUNT_ID` | Secret | Cloudflare Workers AI account for fallback scene and thumbnail generation |
 | `CLOUDFLARE_API_TOKEN` | Secret | Cloudflare Workers AI API token for image generation |
 | `HF_FLUX_SPACE` | Optional repository variable | FLUX fallback after DeepAI and Cloudflare |
@@ -109,7 +110,7 @@ Use `.env.example` as a list of supported environment variables. The application
   This still uses the configured analysis, image, and voice services to render the episode, but it does not publish to Facebook. Preview the MP4 in `output/`.
 - **Automated tests:** `python -m unittest discover -s tests -v`. These tests mock Meta APIs and use synthetic FFmpeg audio/video; they do not require credentials or publish content.
 - **Read-only Meta token check:** run `recap.yml` manually with `validate_meta_tokens=true`. It checks the Page ID and Page access token without uploading or publishing.
-- To publish, configure the required Page settings/secrets and run the workflow with `upload=true`.
+- To schedule, configure the required Page settings/secrets and run the workflow with `upload=true` and `publish_now=false` (the default). Set `publish_now=true` only when you want an immediate Facebook post.
 
 ### Partial failures and troubleshooting
 

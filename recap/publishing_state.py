@@ -100,7 +100,8 @@ def claim(show, source_video_id, platform, *, episode="", base=None):
     return True
 
 
-def update(show, source_video_id, platform, status, *, episode="", media_id="", error="", base=None):
+def update(show, source_video_id, platform, status, *, episode="", media_id="",
+           scheduled_publish_time="", error="", base=None):
     if status not in ("in_progress", "success", "failed", "uncertain"):
         raise ValueError(f"Unsupported publishing status: {status}")
     path = _path(show, base)
@@ -117,6 +118,10 @@ def update(show, source_video_id, platform, status, *, episode="", media_id="", 
             "media_id": media_id or previous.get("media_id", ""),
             "error": str(error or "")[:500],
         }
+        if scheduled_publish_time:
+            result["scheduled_publish_time"] = str(scheduled_publish_time)
+        elif previous.get("scheduled_publish_time"):
+            result["scheduled_publish_time"] = previous["scheduled_publish_time"]
         entry["platforms"][platform] = result
         if episode:
             entry["source_episode"] = str(episode)

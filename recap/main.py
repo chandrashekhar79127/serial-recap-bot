@@ -17,6 +17,7 @@ sys.stderr = _Tee(sys.stderr)
 KEY = os.environ["SHOW_KEY"]; show = S.SHOWS[KEY]
 TEST = os.getenv("TEST_MODE", "").lower() == "true"
 VIDEO_ID = os.getenv("VIDEO_ID", "").strip()
+PUBLISH_NOW = os.getenv("PUBLISH_NOW", "false").strip().lower() == "true"
 event = os.getenv("EVENT_NAME", "")
 publish_requested = (not TEST) and os.getenv("DO_UPLOAD", "true").lower() != "false"
 facebook_publish_requested = publish_requested and S.FACEBOOK_ENABLED
@@ -26,7 +27,7 @@ tmp = os.path.join(S.BASE, f"tmp_{KEY}"); out_dir = os.path.join(S.BASE, "output
 SOURCE_EP_NO, EP_NO, ep = "", "", None
 
 try:
-    print(f"== {show['en']} | test={TEST} | Facebook upload={facebook_publish_requested}")
+    print(f"== {show['en']} | test={TEST} | Facebook upload={facebook_publish_requested} | publish_now={PUBLISH_NOW}")
     feed.record_status(KEY, "running", log_tail=_LOG_BUF.getvalue())
 
     print("1/7 find episode")
@@ -182,7 +183,7 @@ try:
     json.dump({"title": title, "description": desc, "tags": tags, "source": ep["url"], "seconds": round(t0)}, open(name + ".json", "w"), ensure_ascii=False, indent=2)
     print("   title:", title, "|", len(tags), "tags")
 
-    print("7/7 Facebook Page upload")
+    print("7/7 Facebook Page publish/schedule")
     facebook_issues = []
     if facebook_publish_requested:
         replacements = {
@@ -213,14 +214,27 @@ try:
 
         if platform_needs_publish("facebook"):
             try:
+                scheduled_at = None if PUBLISH_NOW else facebook.next_publish_slot(KEY)
+                if scheduled_at:
+                    print(f"   Facebook scheduled for {scheduled_at.astimezone(facebook.IST).strftime('%Y-%m-%d %I:%M %p IST')}")
+                else:
+                    print("   Facebook mode: publish now")
                 fb_id = facebook.publish_video(
                     name + ".mp4",
                     title=title,
                     description=platform_caption("FACEBOOK_DESCRIPTION", desc),
+                    scheduled_publish_time=scheduled_at,
                 )
-                publishing_state.update(KEY, ep["id"], "facebook", "success", episode=SOURCE_EP_NO, media_id=fb_id)
+                publishing_state.update(
+                    KEY, ep["id"], "facebook", "success", episode=SOURCE_EP_NO,
+                    media_id=fb_id,
+                    scheduled_publish_time=scheduled_at.isoformat() if scheduled_at else "",
+                )
                 feed.mark_done(KEY, ep["id"], episode_no=SOURCE_EP_NO, target_ep=EP_NO, facebook_id=fb_id)
-                print(f"   Facebook publishing succeeded: {fb_id}")
+                if scheduled_at:
+                    print(f"   Facebook schedule accepted: {fb_id}")
+                else:
+                    print(f"   Facebook publishing succeeded: {fb_id}")
             except Exception as ex:
                 status = "uncertain" if getattr(ex, "uncertain", False) else "failed"
                 publishing_state.update(KEY, ep["id"], "facebook", status, episode=SOURCE_EP_NO, error=str(ex))

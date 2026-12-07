@@ -1,12 +1,12 @@
 {
   "show": "bhabhi",
-  "status": "no_new_episode",
-  "date_ist": "2026-12-07",
-  "timestamp_ist": "2026-12-07 00:01:43 IST",
-  "source_video_id": "",
-  "source_episode": "",
-  "target_episode": "",
-  "facebook_video_id": "",
+  "status": "success",
+  "date_ist": "2026-12-08",
+  "timestamp_ist": "2026-12-08 00:23:58 IST",
+  "source_video_id": "HJ-jOdHtlYA",
+  "source_episode": "85",
+  "target_episode": "87",
+  "facebook_video_id": "1798205357931316",
   "error": "",
-  "log_tail": "== Hamari Bhabhi Number 1 | test=False | Facebook upload=True | publish_now=False\n1/7 find episode\n   uploads via RSS: 15\n   no new unseen full episode for this show right now\n"
+  "log_tail": ""
 }

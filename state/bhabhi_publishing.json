@@ -12,5 +12,20 @@
     },
     "source_episode": "84",
     "updated_at": "2026-12-06T06:56:16+00:00"
+  },
+  "HJ-jOdHtlYA": {
+    "source_video_id": "HJ-jOdHtlYA",
+    "platforms": {
+      "facebook": {
+        "status": "success",
+        "attempts": 1,
+        "updated_at": "2026-12-07T18:53:58+00:00",
+        "media_id": "1798205357931316",
+        "error": "",
+        "scheduled_publish_time": "2026-12-08T04:30:00+00:00"
+      }
+    },
+    "source_episode": "85",
+    "updated_at": "2026-12-07T18:53:58+00:00"
   }
 }

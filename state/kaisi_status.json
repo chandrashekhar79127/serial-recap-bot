@@ -1,12 +1,12 @@
 {
   "show": "kaisi",
-  "status": "no_new_episode",
-  "date_ist": "2026-12-07",
-  "timestamp_ist": "2026-12-07 00:01:52 IST",
-  "source_video_id": "",
-  "source_episode": "",
-  "target_episode": "",
-  "facebook_video_id": "",
+  "status": "success",
+  "date_ist": "2026-12-08",
+  "timestamp_ist": "2026-12-08 00:17:58 IST",
+  "source_video_id": "ms3k8Y91Vtg",
+  "source_episode": "133",
+  "target_episode": "135",
+  "facebook_video_id": "2213358482893455",
   "error": "",
-  "log_tail": "== Kaisi Teri Dillagi | test=False | Facebook upload=True | publish_now=False\n1/7 find episode\n   uploads via RSS: 15\n   no new unseen full episode for this show right now\n"
+  "log_tail": ""
 }

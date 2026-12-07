@@ -12,5 +12,20 @@
     },
     "source_episode": "132",
     "updated_at": "2026-12-06T06:54:23+00:00"
+  },
+  "ms3k8Y91Vtg": {
+    "source_video_id": "ms3k8Y91Vtg",
+    "platforms": {
+      "facebook": {
+        "status": "success",
+        "attempts": 1,
+        "updated_at": "2026-12-07T18:47:58+00:00",
+        "media_id": "2213358482893455",
+        "error": "",
+        "scheduled_publish_time": "2026-12-08T03:30:00+00:00"
+      }
+    },
+    "source_episode": "133",
+    "updated_at": "2026-12-07T18:47:58+00:00"
   }
 }

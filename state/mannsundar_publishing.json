@@ -27,5 +27,20 @@
     },
     "source_episode": "1810",
     "updated_at": "2026-12-06T18:44:37+00:00"
+  },
+  "0PkY58frEbE": {
+    "source_video_id": "0PkY58frEbE",
+    "platforms": {
+      "facebook": {
+        "status": "success",
+        "attempts": 1,
+        "updated_at": "2026-12-07T18:45:28+00:00",
+        "media_id": "1021248333752678",
+        "error": "",
+        "scheduled_publish_time": "2026-12-08T07:30:00+00:00"
+      }
+    },
+    "source_episode": "1811",
+    "updated_at": "2026-12-07T18:45:28+00:00"
   }
 }

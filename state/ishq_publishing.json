@@ -1,0 +1,17 @@
+{
+  "TIm1Znsk-mk": {
+    "source_video_id": "TIm1Znsk-mk",
+    "platforms": {
+      "facebook": {
+        "status": "success",
+        "attempts": 1,
+        "updated_at": "2026-12-07T18:48:38+00:00",
+        "media_id": "1509375208054270",
+        "error": "",
+        "scheduled_publish_time": "2026-12-08T10:30:00+00:00"
+      }
+    },
+    "source_episode": "271",
+    "updated_at": "2026-12-07T18:48:38+00:00"
+  }
+}

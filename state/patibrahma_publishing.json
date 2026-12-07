@@ -12,5 +12,20 @@
     },
     "source_episode": "486",
     "updated_at": "2026-12-06T06:52:58+00:00"
+  },
+  "N5azxGNb4EE": {
+    "source_video_id": "N5azxGNb4EE",
+    "platforms": {
+      "facebook": {
+        "status": "success",
+        "attempts": 1,
+        "updated_at": "2026-12-07T19:05:21+00:00",
+        "media_id": "2254738678788743",
+        "error": "",
+        "scheduled_publish_time": "2026-12-08T09:30:00+00:00"
+      }
+    },
+    "source_episode": "487",
+    "updated_at": "2026-12-07T19:05:21+00:00"
   }
 }

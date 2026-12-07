@@ -27,5 +27,20 @@
     },
     "source_episode": "1231",
     "updated_at": "2026-12-06T18:43:29+00:00"
+  },
+  "WqyDdc4X_30": {
+    "source_video_id": "WqyDdc4X_30",
+    "platforms": {
+      "facebook": {
+        "status": "success",
+        "attempts": 1,
+        "updated_at": "2026-12-07T18:55:07+00:00",
+        "media_id": "1367312832090575",
+        "error": "",
+        "scheduled_publish_time": "2026-12-08T08:30:00+00:00"
+      }
+    },
+    "source_episode": "1232",
+    "updated_at": "2026-12-07T18:55:07+00:00"
   }
 }

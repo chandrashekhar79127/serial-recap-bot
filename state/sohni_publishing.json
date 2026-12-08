@@ -13,5 +13,20 @@
     },
     "source_episode": "55",
     "updated_at": "2026-12-07T19:51:55+00:00"
+  },
+  "ZYL0DXo-bxI": {
+    "source_video_id": "ZYL0DXo-bxI",
+    "platforms": {
+      "facebook": {
+        "status": "success",
+        "attempts": 1,
+        "updated_at": "2026-12-08T18:51:24+00:00",
+        "media_id": "2378781349554104",
+        "error": "",
+        "scheduled_publish_time": "2026-12-09T05:30:00+00:00"
+      }
+    },
+    "source_episode": "56",
+    "updated_at": "2026-12-08T18:51:24+00:00"
   }
 }

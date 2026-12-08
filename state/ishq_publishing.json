@@ -13,5 +13,20 @@
     },
     "source_episode": "271",
     "updated_at": "2026-12-07T18:48:38+00:00"
+  },
+  "TlmO1YNGfUg": {
+    "source_video_id": "TlmO1YNGfUg",
+    "platforms": {
+      "facebook": {
+        "status": "success",
+        "attempts": 1,
+        "updated_at": "2026-12-08T18:47:59+00:00",
+        "media_id": "1488557013421942",
+        "error": "",
+        "scheduled_publish_time": "2026-12-09T10:30:00+00:00"
+      }
+    },
+    "source_episode": "272",
+    "updated_at": "2026-12-08T18:47:59+00:00"
   }
 }

@@ -42,5 +42,20 @@
     },
     "source_episode": "1811",
     "updated_at": "2026-12-07T18:45:28+00:00"
+  },
+  "rZEV_MQtnUc": {
+    "source_video_id": "rZEV_MQtnUc",
+    "platforms": {
+      "facebook": {
+        "status": "success",
+        "attempts": 1,
+        "updated_at": "2026-12-08T18:44:13+00:00",
+        "media_id": "40321920757451285",
+        "error": "",
+        "scheduled_publish_time": "2026-12-09T07:30:00+00:00"
+      }
+    },
+    "source_episode": "1812",
+    "updated_at": "2026-12-08T18:44:13+00:00"
   }
 }

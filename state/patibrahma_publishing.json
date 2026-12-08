@@ -27,5 +27,20 @@
     },
     "source_episode": "487",
     "updated_at": "2026-12-07T19:05:21+00:00"
+  },
+  "4qWnN_4_Uhk": {
+    "source_video_id": "4qWnN_4_Uhk",
+    "platforms": {
+      "facebook": {
+        "status": "success",
+        "attempts": 1,
+        "updated_at": "2026-12-08T18:54:18+00:00",
+        "media_id": "1966202604348028",
+        "error": "",
+        "scheduled_publish_time": "2026-12-09T09:30:00+00:00"
+      }
+    },
+    "source_episode": "488",
+    "updated_at": "2026-12-08T18:54:18+00:00"
   }
 }

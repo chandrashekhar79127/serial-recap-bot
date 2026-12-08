@@ -42,5 +42,20 @@
     },
     "source_episode": "1232",
     "updated_at": "2026-12-07T18:55:07+00:00"
+  },
+  "KDys467kN_o": {
+    "source_video_id": "KDys467kN_o",
+    "platforms": {
+      "facebook": {
+        "status": "success",
+        "attempts": 1,
+        "updated_at": "2026-12-08T18:48:21+00:00",
+        "media_id": "1657817002451040",
+        "error": "",
+        "scheduled_publish_time": "2026-12-09T08:30:00+00:00"
+      }
+    },
+    "source_episode": "1232",
+    "updated_at": "2026-12-08T18:48:21+00:00"
   }
 }

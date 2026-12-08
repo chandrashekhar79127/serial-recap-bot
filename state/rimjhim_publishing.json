@@ -42,5 +42,20 @@
     },
     "source_episode": "418",
     "updated_at": "2026-12-07T19:01:37+00:00"
+  },
+  "PPVQqeszJ1w": {
+    "source_video_id": "PPVQqeszJ1w",
+    "platforms": {
+      "facebook": {
+        "status": "success",
+        "attempts": 1,
+        "updated_at": "2026-12-08T18:45:40+00:00",
+        "media_id": "1815745019712944",
+        "error": "",
+        "scheduled_publish_time": "2026-12-09T06:30:00+00:00"
+      }
+    },
+    "source_episode": "419",
+    "updated_at": "2026-12-08T18:45:40+00:00"
   }
 }

@@ -57,5 +57,20 @@
     },
     "source_episode": "1812",
     "updated_at": "2026-12-08T18:44:13+00:00"
+  },
+  "tsTJ90ohEtY": {
+    "source_video_id": "tsTJ90ohEtY",
+    "platforms": {
+      "facebook": {
+        "status": "success",
+        "attempts": 1,
+        "updated_at": "2026-12-09T18:50:11+00:00",
+        "media_id": "2037913570216442",
+        "error": "",
+        "scheduled_publish_time": "2026-12-10T07:30:00+00:00"
+      }
+    },
+    "source_episode": "1813",
+    "updated_at": "2026-12-09T18:50:11+00:00"
   }
 }

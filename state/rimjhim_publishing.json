@@ -72,5 +72,20 @@
     },
     "source_episode": "420",
     "updated_at": "2026-12-09T18:45:18+00:00"
+  },
+  "yaZ8CkerHAw": {
+    "source_video_id": "yaZ8CkerHAw",
+    "platforms": {
+      "facebook": {
+        "status": "success",
+        "attempts": 1,
+        "updated_at": "2026-12-10T21:19:43+00:00",
+        "media_id": "1203124519339651",
+        "error": "",
+        "scheduled_publish_time": "2026-12-11T06:30:00+00:00"
+      }
+    },
+    "source_episode": "421",
+    "updated_at": "2026-12-10T21:19:43+00:00"
   }
 }

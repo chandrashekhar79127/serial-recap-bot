@@ -43,5 +43,20 @@
     },
     "source_episode": "57",
     "updated_at": "2026-12-09T18:45:06+00:00"
+  },
+  "EO3HDLdIysg": {
+    "source_video_id": "EO3HDLdIysg",
+    "platforms": {
+      "facebook": {
+        "status": "success",
+        "attempts": 1,
+        "updated_at": "2026-12-10T21:16:55+00:00",
+        "media_id": "29512760878377069",
+        "error": "",
+        "scheduled_publish_time": "2026-12-11T05:30:00+00:00"
+      }
+    },
+    "source_episode": "58",
+    "updated_at": "2026-12-10T21:16:55+00:00"
   }
 }

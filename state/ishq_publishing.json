@@ -43,5 +43,20 @@
     },
     "source_episode": "273",
     "updated_at": "2026-12-09T18:46:12+00:00"
+  },
+  "tJkg2gBPewk": {
+    "source_video_id": "tJkg2gBPewk",
+    "platforms": {
+      "facebook": {
+        "status": "success",
+        "attempts": 1,
+        "updated_at": "2026-12-10T21:23:59+00:00",
+        "media_id": "1089122247483153",
+        "error": "",
+        "scheduled_publish_time": "2026-12-11T10:30:00+00:00"
+      }
+    },
+    "source_episode": "274",
+    "updated_at": "2026-12-10T21:23:59+00:00"
   }
 }

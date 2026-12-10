@@ -72,5 +72,20 @@
     },
     "source_episode": "1234",
     "updated_at": "2026-12-09T18:43:48+00:00"
+  },
+  "5xycRILADDc": {
+    "source_video_id": "5xycRILADDc",
+    "platforms": {
+      "facebook": {
+        "status": "success",
+        "attempts": 1,
+        "updated_at": "2026-12-10T21:20:11+00:00",
+        "media_id": "1732442275211479",
+        "error": "",
+        "scheduled_publish_time": "2026-12-11T08:30:00+00:00"
+      }
+    },
+    "source_episode": "1235",
+    "updated_at": "2026-12-10T21:20:11+00:00"
   }
 }

@@ -57,5 +57,20 @@
     },
     "source_episode": "135",
     "updated_at": "2026-12-09T18:46:31+00:00"
+  },
+  "asbkhcX0-AI": {
+    "source_video_id": "asbkhcX0-AI",
+    "platforms": {
+      "facebook": {
+        "status": "success",
+        "attempts": 1,
+        "updated_at": "2026-12-10T21:18:13+00:00",
+        "media_id": "1010172872162613",
+        "error": "",
+        "scheduled_publish_time": "2026-12-11T03:30:00+00:00"
+      }
+    },
+    "source_episode": "136",
+    "updated_at": "2026-12-10T21:18:13+00:00"
   }
 }

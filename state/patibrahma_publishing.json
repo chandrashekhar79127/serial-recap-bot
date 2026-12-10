@@ -57,5 +57,20 @@
     },
     "source_episode": "489",
     "updated_at": "2026-12-09T18:54:28+00:00"
+  },
+  "jhAjDyjCQ5Q": {
+    "source_video_id": "jhAjDyjCQ5Q",
+    "platforms": {
+      "facebook": {
+        "status": "success",
+        "attempts": 1,
+        "updated_at": "2026-12-10T21:18:49+00:00",
+        "media_id": "1206584018695148",
+        "error": "",
+        "scheduled_publish_time": "2026-12-11T09:30:00+00:00"
+      }
+    },
+    "source_episode": "490",
+    "updated_at": "2026-12-10T21:18:49+00:00"
   }
 }

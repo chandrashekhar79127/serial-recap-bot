@@ -87,5 +87,20 @@
     },
     "source_episode": "421",
     "updated_at": "2026-12-10T21:19:43+00:00"
+  },
+  "4GaeCJj3CO4": {
+    "source_video_id": "4GaeCJj3CO4",
+    "platforms": {
+      "facebook": {
+        "status": "success",
+        "attempts": 1,
+        "updated_at": "2026-12-11T18:44:31+00:00",
+        "media_id": "2975294059503127",
+        "error": "",
+        "scheduled_publish_time": "2026-12-12T06:30:00+00:00"
+      }
+    },
+    "source_episode": "422",
+    "updated_at": "2026-12-11T18:44:31+00:00"
   }
 }

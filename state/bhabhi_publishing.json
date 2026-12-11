@@ -72,5 +72,20 @@
     },
     "source_episode": "88",
     "updated_at": "2026-12-10T21:20:00+00:00"
+  },
+  "Njo9ywn9xj0": {
+    "source_video_id": "Njo9ywn9xj0",
+    "platforms": {
+      "facebook": {
+        "status": "success",
+        "attempts": 1,
+        "updated_at": "2026-12-11T18:41:11+00:00",
+        "media_id": "2087900801867127",
+        "error": "",
+        "scheduled_publish_time": "2026-12-12T04:30:00+00:00"
+      }
+    },
+    "source_episode": "89",
+    "updated_at": "2026-12-11T18:41:11+00:00"
   }
 }

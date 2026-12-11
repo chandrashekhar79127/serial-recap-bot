@@ -58,5 +58,20 @@
     },
     "source_episode": "274",
     "updated_at": "2026-12-10T21:23:59+00:00"
+  },
+  "etFNCzeXSJU": {
+    "source_video_id": "etFNCzeXSJU",
+    "platforms": {
+      "facebook": {
+        "status": "success",
+        "attempts": 1,
+        "updated_at": "2026-12-11T18:52:49+00:00",
+        "media_id": "3040525772972512",
+        "error": "",
+        "scheduled_publish_time": "2026-12-12T10:30:00+00:00"
+      }
+    },
+    "source_episode": "275",
+    "updated_at": "2026-12-11T18:52:49+00:00"
   }
 }

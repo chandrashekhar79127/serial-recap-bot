@@ -87,5 +87,20 @@
     },
     "source_episode": "1814",
     "updated_at": "2026-12-10T21:18:41+00:00"
+  },
+  "j-NkIvrIyjc": {
+    "source_video_id": "j-NkIvrIyjc",
+    "platforms": {
+      "facebook": {
+        "status": "success",
+        "attempts": 1,
+        "updated_at": "2026-12-11T21:16:44+00:00",
+        "media_id": "1176907481478848",
+        "error": "",
+        "scheduled_publish_time": "2026-12-12T07:30:00+00:00"
+      }
+    },
+    "source_episode": "1815",
+    "updated_at": "2026-12-11T21:16:44+00:00"
   }
 }

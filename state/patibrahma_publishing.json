@@ -72,5 +72,20 @@
     },
     "source_episode": "490",
     "updated_at": "2026-12-10T21:18:49+00:00"
+  },
+  "MOJO2QtRTgo": {
+    "source_video_id": "MOJO2QtRTgo",
+    "platforms": {
+      "facebook": {
+        "status": "success",
+        "attempts": 1,
+        "updated_at": "2026-12-11T21:20:27+00:00",
+        "media_id": "4648756725412946",
+        "error": "",
+        "scheduled_publish_time": "2026-12-12T09:30:00+00:00"
+      }
+    },
+    "source_episode": "491",
+    "updated_at": "2026-12-11T21:20:27+00:00"
   }
 }

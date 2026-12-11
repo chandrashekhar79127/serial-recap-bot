@@ -72,5 +72,20 @@
     },
     "source_episode": "136",
     "updated_at": "2026-12-10T21:18:13+00:00"
+  },
+  "O7fDEs5c-z0": {
+    "source_video_id": "O7fDEs5c-z0",
+    "platforms": {
+      "facebook": {
+        "status": "success",
+        "attempts": 1,
+        "updated_at": "2026-12-11T18:43:53+00:00",
+        "media_id": "2873930146342288",
+        "error": "",
+        "scheduled_publish_time": "2026-12-12T03:30:00+00:00"
+      }
+    },
+    "source_episode": "137",
+    "updated_at": "2026-12-11T18:43:53+00:00"
   }
 }
